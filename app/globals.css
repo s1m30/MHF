@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Mojisola Helping Hands Foundation — design tokens
+   --------------------------------------------------------------------------
+   Warm editorial. Photographs always sit inside the grid with margin around
+   them; rules and whitespace carry the structure. Colours come from the logo
+   (navy + sage) on warm paper, with the brochure pink reduced to one accent.
+   ========================================================================== */
+
+@theme {
+  --color-paper: #fbf8f3;
+  --color-paper-2: #f3ece1;
+  --color-paper-3: #ebe2d4;
+
+  --color-navy: #202a63;
+  --color-navy-deep: #151c42;
+  --color-navy-soft: #4b5488;
+
+  --color-sage: #9fc9ba;
+  --color-sage-deep: #4a7f6f;
+  --color-sage-pale: #e6f0ec;
+
+  --color-accent: #cf2f79;
+  --color-accent-deep: #a81f5f;
+
+  --color-ink: #1b1d26;
+  --color-ink-soft: #565b6b;
+  --color-rule: #ddd4c4;
+
+  /* --font-fraunces / --font-inter are supplied by next/font in app/layout.tsx. */
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: 3.4rem;
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-navy-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* A thin uppercase label. The leading rule is what ties the page together
+     visually in place of full-bleed imagery. */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-sage-deep);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    flex: none;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  .prose-mhf p {
+    margin-bottom: 1.15rem;
+  }
+
+  .prose-mhf p:last-child {
+    margin-bottom: 0;
+  }
+
+  .prose-mhf a {
+    color: var(--color-navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .prose-mhf a:hover {
+    color: var(--color-accent-deep);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
