@@ -41,9 +41,9 @@ export default function HomePage() {
         <Container className="pb-18 sm:pb-20">
           <Rule className="mb-10" />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            <Figure photo={photos.packs} priority ratio="4/3" />
-            <Figure photo={photos.handsUp} priority ratio="4/3" />
-            <Figure photo={photos.pastries} ratio="4/3" className="sm:col-span-2 lg:col-span-1" />
+            <Figure photo={photos.packs} preload ratio="4/3" />
+            <Figure photo={photos.handsUp} preload ratio="4/3" />
+            <Figure photo={photos.bakingTable} ratio="4/3" className="sm:col-span-2 lg:col-span-1" />
           </div>
         </Container>
       </section>

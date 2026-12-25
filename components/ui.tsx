@@ -187,14 +187,15 @@ export function TextLink({
 export function Figure({
   photo,
   ratio = '4/3',
-  priority = false,
+  preload = false,
   sizes = '(min-width: 1024px) 33vw, 100vw',
   className = '',
   tone = 'dark',
 }: {
   photo: Photo;
   ratio?: '4/3' | '3/4' | '1/1' | '16/9' | '5/4';
-  priority?: boolean;
+  /** Preloads the image. Use for above-the-fold figures only. */
+  preload?: boolean;
   sizes?: string;
   className?: string;
   tone?: 'dark' | 'light';
@@ -210,7 +211,8 @@ export function Figure({
           alt={photo.alt}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={preload}
+          fetchPriority={preload ? 'high' : undefined}
           className="object-cover"
         />
       </div>

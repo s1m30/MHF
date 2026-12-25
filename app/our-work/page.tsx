@@ -192,8 +192,10 @@ export default function OurWorkPage() {
             <Figure photo={photos.packs} ratio="4/3" />
             <Figure photo={photos.anniversary2025} ratio="4/3" />
             <Figure photo={photos.anniversary2026} ratio="4/3" />
-            <Figure photo={photos.pastries} ratio="4/3" />
+            <Figure photo={photos.bakingTable} ratio="4/3" />
             <Figure photo={photos.giveaway} ratio="4/3" />
+            <Figure photo={photos.partnership} ratio="4/3" />
+            <Figure photo={photos.anniversary2026c} ratio="4/3" />
             <Figure photo={photos.principal} ratio="4/3" />
           </div>
         </Container>
