@@ -19,22 +19,32 @@ const inter = Inter({
   display: 'swap',
 });
 
+// Link previews (WhatsApp, Facebook, X) need a full https:// address for the image.
+// Set NEXT_PUBLIC_SITE_URL to the live domain. Vercel and Netlify supply their own
+// address at build time, which is used if it is not set.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.URL || 'http://localhost:3000');
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${org.name} — ${org.strapline}`,
     template: `%s — ${org.name}`,
   },
   description:
-    'MHF is a non-profit in Lagos empowering teenage girls and supporting vulnerable communities through education, skills training, mentorship and humanitarian outreach.',
+    'A Lagos non-profit empowering teenage girls through education, skills training, mentorship and community outreach.',
   icons: { icon: '/images/logo.jpg' },
+  // The preview image is app/opengraph-image.jpg. Titles and descriptions are left
+  // out here so that each page shares with its own.
   openGraph: {
-    title: org.name,
-    description:
-      'Empowering teenage girls and supporting vulnerable communities across Lagos through education, skills training, mentorship and outreach.',
     siteName: org.name,
     locale: 'en_NG',
     type: 'website',
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

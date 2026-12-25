@@ -56,6 +56,13 @@ The donation panel in `app/support/page.tsx` has a marked `PAYSTACK HOOK` commen
 Install `@paystack/inline-js`, add a small client component there, and read the key
 from `NEXT_PUBLIC_PAYSTACK_KEY`. Nothing else needs to change.
 
+## Link previews (WhatsApp, Facebook, X)
+
+The preview picture is `app/opengraph-image.jpg` (1200x630), and each page shares with
+its own title and description. Set `NEXT_PUBLIC_SITE_URL=https://your-domain` in the
+host's environment settings before building, or the picture will not load. WhatsApp
+caches previews, so to re-test a link you have already shared, add `?v=2` to the end.
+
 ## Notes
 
 - `_old-static/` is the earlier hand-written HTML version, kept for reference only.
